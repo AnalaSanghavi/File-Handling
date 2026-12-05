@@ -350,3 +350,21 @@ while True:
     print('\n1) To Register')
     print('2) To Login')
     print('3) To Exit')
+
+    choice = int(input('Enter Your Choice: '))
+    auth = Authentication()
+    match choice:
+            case 1:
+                auth.register()
+            case 2:
+                user_details = auth.login()
+                if user_details != None:
+                    if user_details[-1] == 'admin':
+                        admin_login()
+                    else:
+                        user_login(user_details[0])
+            case 3: 
+                print('Thank You, Visit Again!')
+                break
+            case _: print('Invalid Choice!')
+
